@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuldeep Sahu | HR &amp; Finance Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2c6e7f;
+      --accent-soft: rgba(44, 110, 127, 0.14);
+      --accent-border: rgba(44, 110, 127, 0.35);
+      --glass-bg: rgba(244, 247, 249, 0.78);
+      --glass-border: rgba(15, 23, 42, 0.1);
+      --glass-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+      --pill-bg: rgba(255, 255, 255, 0.92);
+      --ribbon-bg: rgba(250, 252, 253, 0.92);
+      --dot-base: rgba(15, 23, 42, 0.12);
+      --dot-glow: rgba(44, 110, 127, 0.55);
+      --sweep-tint: rgba(44, 110, 127, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --accent-border: rgba(56, 189, 248, 0.4);
+      --glass-bg: rgba(18, 22, 29, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+      --pill-bg: rgba(28, 34, 44, 0.92);
+      --ribbon-bg: rgba(14, 17, 22, 0.92);
+      --dot-base: rgba(255, 255, 255, 0.11);
+      --dot-glow: rgba(56, 189, 248, 0.65);
+      --sweep-tint: rgba(56, 189, 248, 0.11);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--bg); color: var(--text); }
+    body { background-color: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; transition: background-color 0.35s ease, color 0.35s ease; }
+
+    /* IDEA 2: ARCHITECTURAL MICRO DOT-GRID + LIGHT SWEEP */
+    .grid-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .dot-grid-base { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--dot-base) 1.25px, transparent 1.25px); background-size: 24px 24px; }
+    .dot-grid-sweep { position: absolute; inset: -40%; background-image: radial-gradient(circle, var(--dot-glow) 1.5px, transparent 1.5px); background-size: 24px 24px; -webkit-mask-image: linear-gradient(125deg, transparent 35%, rgba(0,0,0,0.95) 50%, transparent 65%); mask-image: linear-gradient(125deg, transparent 35%, rgba(0,0,0,0.95) 50%, transparent 65%); -webkit-mask-size: 200% 200%; mask-size: 200% 200%; animation: sweepDots 11s ease-in-out infinite alternate; }
+    .ambient-sweep-glow { position: absolute; inset: 0; background: radial-gradient(circle at 75% 20%, var(--sweep-tint) 0%, transparent 52%), radial-gradient(circle at 20% 80%, var(--sweep-tint) 0%, transparent 52%); animation: pulseTint 14s ease-in-out infinite alternate; }
+    .dot-grid-cursor { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--dot-glow) 1.75px, transparent 1.75px); background-size: 24px 24px; --mx: -999px; --my: -999px; -webkit-mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000 0%, transparent 100%); mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000 0%, transparent 100%); }
+    @keyframes sweepDots { 0% { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; } 100% { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; } }
+    @keyframes pulseTint { 0% { opacity: 0.65; transform: scale(1); } 100% { opacity: 1; transform: scale(1.06); } }
+
+    /* FLOATING TOP JUMP-RIBBON */
+    .ribbon-wrap { position: fixed; top: 16px; left: 0; right: 0; z-index: 1000; display: flex; justify-content: center; padding: 0 20px; pointer-events: none; }
+    .ribbon { pointer-events: auto; width: 100%; max-width: 1200px; min-height: 56px; padding: 8px 18px; border-radius: 999px; background: var(--ribbon-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ribbon-brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--text); text-decoration: none; white-space: nowrap; max-width: 0; opacity: 0; overflow: hidden; transition: max-width 0.4s ease, opacity 0.35s ease; }
+    body.past-hero .ribbon-brand { max-width: 180px; opacity: 1; margin-right: 8px; }
+    .ribbon-nav { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-start; transition: justify-content 0.35s ease; }
+    body.past-hero .ribbon-nav { justify-content: center; }
+    .nav-link { text-decoration: none; color: var(--text-muted); font-size: 0.88rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; position: relative; border: 1px solid transparent; transition: all 0.2s ease; white-space: nowrap; }
+    .nav-link:hover { color: var(--text); background: var(--accent-soft); }
+    .nav-link.active { color: var(--accent) !important; background: var(--accent-soft) !important; border-color: var(--accent-border) !important; font-weight: 800 !important; }
+    .nav-link.active::after { content: ''; position: absolute; bottom: 3px; left: 28%; right: 28%; height: 2.5px; border-radius: 2px; background: var(--accent); }
+
+    .ribbon-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      margin-right: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--pill-bg);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+      will-change: transform;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .toggle-track { width: 32px; height: 16px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--accent-border); position: relative; display: inline-block; }
+    .toggle-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); position: absolute; top: 2px; left: 3px; transition: transform 0.25s ease; }
+    [data-theme="dark"] .toggle-thumb { transform: translateX(14px); }
+
+    .ribbon-ctas {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    #ribbonHireBtn {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+      will-change: transform;
+    }
+
+    .ribbon-photo-slot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ribbon-photo-slot:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .ribbon-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      display: block;
+    }
+    .ribbon-photo-fallback {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* PHONE-ONLY TOP BAR CONTROLS (HIDDEN ON DESKTOP > 920px) */
+    .mobile-top-controls { display: none; }
+    .mobile-menu-drawer { display: none; }
+
+    .btn-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid var(--glass-border); transition: transform 0.2s ease, border-color 0.2s ease; white-space: nowrap; }
+    .btn-outline { background: var(--pill-bg); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #020617; }
+
+    /* SECTION 1: 3-STAGE SCROLL CHOREOGRAPHY HERO */
+    .hero-wrapper { height: 220vh; position: relative; z-index: 2; }
+    .hero-viewport { position: sticky; top: 0; height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero-inner { width: 100%; max-width: 1180px; height: 100%; padding: 86px 28px 28px; position: relative; display: flex; align-items: center; justify-content: center; }
+
+    .hero-welcome-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; z-index: 4; pointer-events: none; will-change: opacity, transform; }
+    .welcome-greet { font-family: 'Caveat', cursive; font-size: clamp(2.8rem, 5.5vw, 4.4rem); font-weight: 700; color: var(--accent); line-height: 1.1; margin-bottom: 10px; }
+    .welcome-line { font-size: clamp(1.45rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -0.025em; color: var(--text); margin-bottom: 12px; }
+    .welcome-sub { font-size: 1rem; color: var(--text-muted); max-width: 480px; }
+
+    .hero-profile-stage { width: 100%; display: flex; align-items: center; justify-content: flex-start; position: relative; z-index: 3; opacity: 0; visibility: hidden; pointer-events: none; }
+    .hero-profile-stage.visible-stage { visibility: visible; }
+    .hero-profile-stage.interactive { pointer-events: auto; }
+
+    .hero-copy { max-width: 650px; will-change: transform; }
+    .hero-kicker { font-family: 'Caveat', cursive; font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 700; color: var(--accent); margin-bottom: 4px; line-height: 1.1; }
+
+    .hero-name-morph { position: relative; min-height: clamp(3.6rem, 7.2vw, 5.6rem); display: flex; align-items: center; margin-bottom: 10px; }
+    .hero-copy.centered .hero-name-morph { justify-content: center; }
+
+    .name-cursive {
+      font-family: 'Great Vibes', 'Caveat', cursive;
+      font-size: clamp(3.6rem, 7.4vw, 5.8rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      will-change: opacity;
+    }
+
+    .name-normal {
+      position: absolute;
+      left: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.7rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .hero-copy.centered .name-normal { left: 50%; transform: translateX(-50%); }
+
+    .hero-title { font-size: clamp(0.95rem, 1.5vw, 1.15rem); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+    .hero-sub { font-size: 1rem; color: var(--text-muted); max-width: 520px; margin-bottom: 22px; }
+    .hero-copy.centered .hero-sub { margin-left: auto; margin-right: auto; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-copy.centered .hero-badges { justify-content: center; }
+    .hero-badge { padding: 6px 14px; border-radius: 999px; background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+
+    /* HERO SKETCH PORTRAIT (SHRINKS INTO RIBBON PROFILE SLOT ON SCROLL) */
+    .portrait-box {
+      position: fixed;
+      right: max(4vw, calc((100vw - 1180px) / 2 + 24px));
+      top: 16vh;
+      width: min(38vw, 420px);
+      height: min(72vh, 540px);
+      z-index: 1200;
+      overflow: hidden;
+      background: transparent;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, width, height, top, right, border-radius, opacity;
+    }
+
+    .portrait-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      -webkit-mask-image: radial-gradient(ellipse 64% 70% at 50% 42%, #000 42%, rgba(0, 0, 0, 0.45) 68%, transparent 96%);
+      mask-image: radial-gradient(ellipse 64% 70% at 50% 42%, #000 42%, rgba(0, 0, 0, 0.45) 68%, transparent 96%);
+      transition: opacity 0.2s ease;
+    }
+
+    .portrait-sketch-light { opacity: 1; }
+    .portrait-sketch-dark { opacity: 0; }
+    [data-theme="dark"] .portrait-sketch-light { opacity: 0 !important; }
+    .portrait-color { opacity: 0; }
+
+    .scroll-cue { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 0.84rem; font-weight: 600; color: var(--text-muted); text-align: center; pointer-events: none; z-index: 5; }
+
+    /* SECTIONS 2 TO 7 + CALM WATER RIPPLE CANVAS ON TILES */
+    main { position: relative; z-index: 5; background: transparent; padding-bottom: 40px; }
+    .section-block { max-width: 1140px; margin: 0 auto; padding: 38px 24px; scroll-margin-top: 84px; }
+    .sec-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .sec-kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .sec-heading { font-size: clamp(1.75rem, 3.2vw, 2.35rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 20px; }
+
+    .glass-tile { position: relative; overflow: hidden; background: var(--glass-bg); backdrop-filter: blur(20px) saturate(145%); -webkit-backdrop-filter: blur(20px) saturate(145%); border: 1px solid var(--glass-border); border-radius: 22px; padding: 24px 26px; box-shadow: var(--glass-shadow); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease; }
+    .glass-tile:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+    .tile-water-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; border-radius: inherit; }
+    .glass-tile > *:not(.tile-water-canvas) { position: relative; z-index: 2; }
+
+    .about-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; }
+    .about-headline { font-size: 1.42rem; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+    .about-text { color: var(--text-muted); font-size: 0.98rem; line-height: 1.7; }
+    .snapshot-list { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+    .snapshot-item { display: flex; align-items: flex-start; gap: 12px; }
+    .snap-icon { width: 36px; height: 36px; border-radius: 11px; background: var(--accent-soft); border: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .snap-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .snap-val { font-size: 0.94rem; font-weight: 700; }
+
+    .timeline-stack { position: relative; padding-left: 30px; display: flex; flex-direction: column; gap: 18px; }
+    .timeline-stack::before { content: ''; position: absolute; left: 8px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(to bottom, var(--accent), var(--glass-border)); }
+    .timeline-card { position: relative; }
+    .timeline-card::after { content: ''; position: absolute; left: -27px; top: 30px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); z-index: 3; }
+    .role-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+    .role-title { font-size: 1.15rem; font-weight: 800; }
+    .role-org { color: var(--accent); font-weight: 700; font-size: 0.94rem; }
+    .role-date { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); padding: 4px 12px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--glass-border); }
+    .hired-tags-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 10px 0 14px; }
+    .hired-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+    .tag-pill { padding: 4px 11px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent); font-size: 0.78rem; font-weight: 700; }
+    .role-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; color: var(--text-muted); font-size: 0.94rem; }
+    .role-bullets li { position: relative; padding-left: 16px; }
+    .role-bullets li::before { content: '•'; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+
+    .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card-title-row { display: flex; align-items: center; gap: 10px; font-size: 1.12rem; font-weight: 800; margin-bottom: 16px; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill-pill { padding: 8px 14px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--glass-border); font-size: 0.86rem; font-weight: 600; }
+    .edu-list { display: flex; flex-direction: column; gap: 14px; }
+    .edu-item { padding-bottom: 12px; border-bottom: 1px solid var(--glass-border); }
+    .edu-item:last-child { padding-bottom: 0; border-bottom: none; }
+    .edu-degree { font-size: 1rem; font-weight: 800; margin-bottom: 2px; }
+    .edu-inst { font-size: 0.88rem; color: var(--text-muted); }
+    .edu-year { display: inline-block; margin-top: 5px; font-size: 0.76rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
+    .research-sub { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 5px; }
+    .research-title { font-size: 1.16rem; font-weight: 800; line-height: 1.35; margin-bottom: 10px; }
+
+    .contact-grid { display: grid; grid-template-columns: 0.88fr 1.45fr; gap: 20px; }
+    .interest-pills { display: flex; flex-direction: column; gap: 10px; }
+    .interest-pill { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 13px; background: var(--pill-bg); border: 1px solid var(--glass-border); font-size: 0.92rem; font-weight: 600; }
+    .contact-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .contact-item-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 15px; background: var(--pill-bg); border: 1px solid var(--glass-border); text-decoration: none; color: var(--text); cursor: pointer; }
+    .contact-item-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .contact-item-card.full-span { grid-column: 1 / -1; justify-content: flex-start; }
+    .c-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .c-val { font-size: 0.84rem; font-weight: 700; overflow-wrap: anywhere; }
+    .copy-badge { font-size: 0.7rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
+
+    .social-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .social-btn { width: 42px; height: 42px; border-radius: 13px; background: var(--pill-bg); border: 1px solid var(--glass-border); color: var(--text); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .social-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .contact-cta-row { display: flex; flex-wrap: wrap; gap: 12px; opacity: 0.45; transform: translateY(-16px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    body.in-contact .contact-cta-row { opacity: 1; transform: translateY(0); }
+    .contact-cta-row .btn-pill { padding: 11px 22px; font-size: 0.92rem; }
+
+    /* MODALS (HIRE ME + PHOTO POPUP LIGHTBOX) */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(10px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 460px; background: var(--bg); border: 1px solid var(--glass-border); border-radius: 24px; padding: 28px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+    .photo-modal-card { max-width: 420px; text-align: center; }
+    .photo-popup-frame { width: 220px; height: 220px; border-radius: 50%; overflow: hidden; margin: 14px auto 16px; border: 3px solid var(--accent); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); background: var(--accent-soft); display: flex; align-items: center; justify-content: center; }
+    .photo-popup-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-close { background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    footer { position: relative; z-index: 5; text-align: center; padding: 24px 20px 44px; color: var(--text-muted); font-size: 0.84rem; }
+
+    /* PHONE-ONLY STYLES & ANIMATIONS (DESKTOP > 920px IS UNTOUCHED) */
+    @media (max-width: 920px) {
+      .ribbon-wrap { display: none !important; }
+
+      .mobile-top-controls {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        right: 14px;
+        z-index: 1300;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .mobile-theme-btn {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--glass-border);
+        background: var(--ribbon-bg);
+        backdrop-filter: blur(14px);
+        color: var(--text);
+        font-size: 0.75rem;
+        font-weight: 700;
+        box-shadow: var(--glass-shadow);
+        cursor: pointer;
+      }
+
+      .mobile-profile-btn {
+        pointer-events: auto;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        background: var(--ribbon-bg);
+        backdrop-filter: blur(14px);
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+        cursor: pointer;
+      }
+
+      .mobile-profile-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 18%;
+        display: block;
+      }
+
+      .mobile-menu-drawer {
+        display: none;
+        position: fixed;
+        top: 64px;
+        right: 14px;
+        width: 210px;
+        z-index: 1350;
+        background: var(--bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 10px;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-menu-drawer.open {
+        display: flex;
+      }
+
+      .mobile-menu-link {
+        text-decoration: none;
+        color: var(--text);
+        font-size: 0.86rem;
+        font-weight: 700;
+        padding: 8px 12px;
+        border-radius: 12px;
+        background: transparent;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .mobile-menu-link:hover,
+      .mobile-menu-link:active {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .mobile-menu-divider {
+        height: 1px;
+        background: var(--glass-border);
+        margin: 4px 0;
+      }
+
+      .about-grid, .dual-grid, .contact-grid, .contact-cards-grid { grid-template-columns: 1fr; }
+      .section-block { padding: 24px 16px; scroll-margin-top: 76px; }
+
+      .sec-kicker,
+      .sec-heading,
+      .glass-tile {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+        transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+        will-change: opacity, transform;
+      }
+
+      .section-block.mobile-revealed .sec-kicker {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transition-delay: 0.02s;
+      }
+
+      .section-block.mobile-revealed .sec-heading {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transition-delay: 0.08s;
+      }
+
+      .section-block.mobile-revealed .glass-tile {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transition-delay: 0.14s;
+      }
+
+      .section-block.mobile-revealed .glass-tile:nth-child(2) {
+        transition-delay: 0.22s;
+      }
+
+      .section-block.mobile-revealed .glass-tile:nth-child(3) {
+        transition-delay: 0.3s;
+      }
+
+      .glass-tile { padding: 18px 18px; border-radius: 18px; touch-action: pan-y; }
+      .glass-tile:active { transform: scale(0.985); }
+
+      .hero-wrapper { height: 185vh; min-height: auto; }
+      .hero-viewport { position: sticky; top: 0; height: 100vh; min-height: 100vh; padding-top: 68px; padding-bottom: 18px; }
+      .hero-inner { flex-direction: column; justify-content: center; text-align: center; gap: 8px; padding: 8px 14px; }
+      .hero-welcome-stage { position: absolute; inset: 0; justify-content: flex-start; padding-top: 292px; opacity: 1; transform: translateY(0); visibility: visible; }
+      .welcome-greet { font-size: 2.2rem; margin-bottom: 4px; position: relative; z-index: 6; text-shadow: 0 2px 16px var(--bg); }
+      .welcome-line { font-size: 1.32rem; margin-bottom: 6px; position: relative; z-index: 6; text-shadow: 0 2px 16px var(--bg); }
+      .welcome-sub { font-size: 0.9rem; position: relative; z-index: 6; }
+
+      .hero-profile-stage { position: relative; opacity: 0; visibility: hidden; pointer-events: none; justify-content: center; margin-top: 44px; }
+      .hero-profile-stage.visible-stage { visibility: visible; }
+      .hero-profile-stage.interactive { pointer-events: auto; }
+      .hero-copy { transform: none !important; text-align: center !important; }
+      .hero-name-morph { justify-content: center; min-height: auto; margin-bottom: 6px; }
+      .name-cursive { display: none; }
+      .name-normal { position: relative; left: auto; transform: none !important; opacity: 1 !important; font-size: 2.15rem; }
+      .hero-title { font-size: 0.82rem; letter-spacing: 0.12em; margin-bottom: 10px; }
+      .hero-sub { font-size: 0.92rem; margin-bottom: 16px; }
+      .hero-badges { justify-content: center; gap: 8px; }
+      .hero-badge { font-size: 0.76rem; padding: 5px 11px; }
+
+      .portrait-box {
+        display: flex !important;
+        z-index: 5;
+        overflow: visible;
+        opacity: 1;
+        will-change: transform, opacity;
+      }
+      .portrait-box .portrait-layer {
+        object-fit: contain;
+        object-position: 50% 18%;
+        -webkit-mask-image:
+          linear-gradient(to bottom, #000 0%, #000 44%, rgba(0, 0, 0, 0.36) 72%, transparent 98%),
+          radial-gradient(ellipse 86% 90% at 50% 48%, #000 36%, rgba(0, 0, 0, 0.36) 68%, transparent 96%);
+        mask-image:
+          linear-gradient(to bottom, #000 0%, #000 44%, rgba(0, 0, 0, 0.36) 72%, transparent 98%),
+          radial-gradient(ellipse 86% 90% at 50% 48%, #000 36%, rgba(0, 0, 0, 0.36) 68%, transparent 96%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+      [data-theme="dark"] .portrait-box .portrait-layer {
+        -webkit-mask-image:
+          linear-gradient(to bottom, transparent 0%, #000 18%, #000 40%, rgba(0, 0, 0, 0.24) 68%, transparent 94%),
+          radial-gradient(ellipse 74% 78% at 50% 48%, #000 28%, rgba(0, 0, 0, 0.26) 62%, transparent 92%);
+        mask-image:
+          linear-gradient(to bottom, transparent 0%, #000 18%, #000 40%, rgba(0, 0, 0, 0.24) 68%, transparent 94%),
+          radial-gradient(ellipse 74% 78% at 50% 48%, #000 28%, rgba(0, 0, 0, 0.26) 62%, transparent 92%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+      .tile-water-canvas { display: block; z-index: 3; }
+      .scroll-cue { display: block; opacity: 0.85; bottom: 18px; }
+      .dot-grid-cursor { display: none; }
+      .contact-cta-row { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LIVE ARCHITECTURAL DOT-GRID BACKGROUND (IDEA 2) -->
+  <div class="grid-canvas" aria-hidden="true">
+    <div class="ambient-sweep-glow"></div>
+    <div class="dot-grid-base"></div>
+    <div class="dot-grid-sweep"></div>
+    <div class="dot-grid-cursor" id="dotCursor"></div>
+  </div>
+
+  <!-- PHONE-ONLY TOP-LEFT TOGGLE & TOP-RIGHT PROFILE BUTTON + QUICK LINKS MENU -->
+  <div class="mobile-top-controls" aria-label="Mobile Quick Controls">
+    <button type="button" class="mobile-theme-btn" id="mobileThemeToggle" aria-label="Toggle Light and Dark Mode">
+      <span id="mobileThemeLabel">Light</span>
+      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+    </button>
+    <button type="button" class="mobile-profile-btn" id="mobileProfileBtn" aria-label="Open Profile Quick Links">
+      <img src="photo.png" alt="Kuldeep Sahu" onerror="this.style.display='none';" />
+    </button>
+  </div>
+
+  <div class="mobile-menu-drawer" id="mobileMenuDrawer" role="menu" aria-label="Quick Navigation">
+    <a href="#about" class="mobile-menu-link" role="menuitem">About</a>
+    <a href="#experience" class="mobile-menu-link" role="menuitem">Experience</a>
+    <a href="#skills" class="mobile-menu-link" role="menuitem">Skills</a>
+    <a href="#education" class="mobile-menu-link" role="menuitem">Education</a>
+    <a href="#research" class="mobile-menu-link" role="menuitem">Research</a>
+    <a href="#contact" class="mobile-menu-link" role="menuitem">Contact</a>
+    <div class="mobile-menu-divider"></div>
+    <button type="button" class="mobile-menu-link open-photo-modal" role="menuitem">View Profile Photo</button>
+    <button type="button" class="mobile-menu-link open-hire-modal" role="menuitem">Hire Me</button>
+  </div>
+
+  <!-- FLOATING STICKY JUMP-RIBBON (DESKTOP) -->
+  <div class="ribbon-wrap">
+    <header class="ribbon" id="topRibbon">
+      <a href="#hero" class="ribbon-brand">Kuldeep Sahu</a>
+      <nav class="ribbon-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link" data-sec="about">About</a>
+        <a href="#experience" class="nav-link" data-sec="experience">Experience</a>
+        <a href="#skills" class="nav-link" data-sec="skills">Skills</a>
+        <a href="#education" class="nav-link" data-sec="education">Education</a>
+        <a href="#research" class="nav-link" data-sec="research">Research</a>
+        <a href="#contact" class="nav-link" data-sec="contact">Contact</a>
+      </nav>
+      <div class="ribbon-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Light and Dark Mode">
+          <span id="themeLabel">Light</span>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </button>
+        <div class="ribbon-ctas">
+          <button type="button" class="btn-pill btn-primary open-hire-modal" id="ribbonHireBtn">Hire Me</button>
+          <button type="button" class="ribbon-photo-slot open-photo-modal" id="ribbonPhotoSlot" title="Click to view profile photo">
+            <img
+              src="photo.png"
+              alt="Kuldeep Sahu"
+              class="ribbon-photo-img"
+              id="ribbonPhotoImg"
+              onload="document.getElementById('ribbonPhotoFallback').style.display='none';"
+              onerror="this.style.display='none';"
+            />
+            <span class="ribbon-photo-fallback" id="ribbonPhotoFallback">KS</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- SECTION 1: 3-STAGE SCROLL CHOREOGRAPHY HERO -->
+  <section id="hero" class="hero-wrapper">
+    <div class="hero-viewport">
+      <div class="hero-inner">
+        <div class="hero-welcome-stage" id="heroWelcomeStage">
+          <div class="welcome-greet" id="dynamicGreeting">Good Morning</div>
+          <h1 class="welcome-line">Welcome to my profile</h1>
+          <p class="welcome-sub" id="dynamicSub">Fresh start to the day. Scroll down to meet me and explore my HR &amp; Finance work.</p>
+        </div>
+
+        <div class="hero-profile-stage" id="heroProfileStage">
+          <div class="hero-copy" id="heroCopy">
+            <div class="hero-kicker" id="profileKicker">Good Morning, I'm</div>
+            <div class="hero-name-morph">
+              <span class="name-cursive" id="nameCursive">Kuldeep Sahu</span>
+              <h2 class="name-normal" id="nameNormal">Kuldeep Sahu</h2>
+            </div>
+            <div class="hero-title">HR &amp; Finance Professional</div>
+            <p class="hero-sub">
+              Bridging people-first talent acquisition, Keka HRMS operations, and structured financial &amp; Excel reporting.
+            </p>
+            <div class="hero-badges">
+              <span class="hero-badge">📍 Vijay Nagar, Indore, MP</span>
+              <span class="hero-badge">💼 Open to HR &amp; Finance Roles</span>
+              <span class="hero-badge">🎓 MBA (Finance &amp; HR)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sketch -> Shrinks into Ribbon Profile Slot on Scroll -->
+        <div class="portrait-box" id="portraitBox" aria-hidden="true">
+          <img
+            src="sketch.png"
+            alt=""
+            class="portrait-layer portrait-sketch-light"
+            id="sketchLightImg"
+            onerror="this.style.display='none';"
+          />
+          <img
+            src="sketch-dark.png"
+            alt=""
+            class="portrait-layer portrait-sketch-dark"
+            id="sketchDarkImg"
+            onerror="this.src='sketch.png';"
+          />
+          <img
+            src="photo.png"
+            alt=""
+            class="portrait-layer portrait-color"
+            id="colorImg"
+            onerror="this.style.display='none';"
+          />
+        </div>
+
+        <div class="scroll-cue" id="scrollCue">
+          <div>Scroll to explore</div>
+          <div>↓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- SECTION 2: ABOUT ME -->
+    <section id="about" class="section-block">
+      <div class="sec-kicker">01 / ABOUT ME</div>
+      <h2 class="sec-heading">Bridging People Operations with Analytical Precision</h2>
+      <div class="about-grid">
+        <div class="glass-tile">
+          <h3 class="about-headline">People-First Talent Acquisition &amp; Structured HR Workflows</h3>
+          <p class="about-text">Results-driven MBA candidate in Finance &amp; HR (2024–2026) with hands-on expertise in end-to-end talent acquisition, recruitment coordination, employee onboarding, and HR operations. Proficient in Keka HRMS administration, cloud-based HR databases, and advanced MS Excel reporting—focused on building structured, people-first hiring workflows.</p>
+        </div>
+        <div class="glass-tile">
+          <div class="snapshot-list">
+            <div class="snapshot-item"><div class="snap-icon">🎓</div><div><div class="snap-label">Education</div><div class="snap-val">MBA Finance &amp; HR (2024–2026)</div></div></div>
+            <div class="snapshot-item"><div class="snap-icon">📍</div><div><div class="snap-label">Location</div><div class="snap-val">Vijay Nagar, Indore, MP</div></div></div>
+            <div class="snapshot-item"><div class="snap-icon">⚙️</div><div><div class="snap-label">Core Focus</div><div class="snap-val">Talent Acquisition &amp; Keka HRMS</div></div></div>
+            <div class="snapshot-item"><div class="snap-icon">🎯</div><div><div class="snap-label">Hiring Track Record</div><div class="snap-val">5+ Verticals Recruited</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EXPERIENCE -->
+    <section id="experience" class="section-block">
+      <div class="sec-kicker">02 / EXPERIENCE</div>
+      <h2 class="sec-heading">Professional Experience</h2>
+      <div class="timeline-stack">
+        <article class="glass-tile timeline-card">
+          <div class="role-header">
+            <div><h3 class="role-title">HR Executive Intern</h3><div class="role-org">DAI Software Solution, Indore</div></div>
+            <span class="role-date">Aug 2026 – Present</span>
+          </div>
+          <div class="hired-tags-wrap">
+            <span class="hired-label">Profiles Hired:</span>
+            <span class="tag-pill">Sales (Internal &amp; Field)</span>
+            <span class="tag-pill">SEO</span>
+            <span class="tag-pill">Embedded Systems / Robotics</span>
+            <span class="tag-pill">HR</span>
+            <span class="tag-pill">Student Internships</span>
+          </div>
+          <ul class="role-bullets">
+            <li>Drive end-to-end talent acquisition across technical, commercial, and corporate functions—handling multi-platform sourcing, resume screening, and interview scheduling.</li>
+            <li>Streamline employee onboarding, offer letters, joining formalities, and attendance logs while maintaining secure cloud-based HR records in Google Drive.</li>
+          </ul>
+        </article>
+        <article class="glass-tile timeline-card">
+          <div class="role-header">
+            <div><h3 class="role-title">HR Intern</h3><div class="role-org">ThinkBoa Technologies Media and Agro Pvt. Ltd., Raipur</div></div>
+            <span class="role-date">Sep 2025 – Nov 2025</span>
+          </div>
+          <ul class="role-bullets">
+            <li>Coordinated full-cycle recruitment drives, conducted candidate pre-screening, and managed interview logistics.</li>
+            <li>Administered onboarding formalities, verified joining documentation, and maintained structured employee and attendance databases in MS Excel.</li>
+          </ul>
+        </article>
+        <article class="glass-tile timeline-card">
+          <div class="role-header">
+            <div><h3 class="role-title">Campus Recruitment Coordinator</h3><div class="role-org">HR Support &amp; Institutional Placement Drives</div></div>
+            <span class="role-date">Campus Drives</span>
+          </div>
+          <ul class="role-bullets">
+            <li>Supported institutional placement drives by coordinating applicant schedules, drive logistics, document verification, and live candidate databases.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CORE COMPETENCIES & TOOLS -->
+    <section id="skills" class="section-block">
+      <div class="sec-kicker">03 / SKILLS &amp; TOOLS</div>
+      <h2 class="sec-heading">Core Competencies &amp; Systems</h2>
+      <div class="dual-grid">
+        <div class="glass-tile">
+          <div class="card-title-row"><span>📋</span><h3>Talent &amp; HR Operations</h3></div>
+          <div class="skill-pills">
+            <span class="skill-pill">Recruitment &amp; Selection</span>
+            <span class="skill-pill">Employee Onboarding</span>
+            <span class="skill-pill">Interview Coordination</span>
+            <span class="skill-pill">HR Documentation &amp; Compliance</span>
+            <span class="skill-pill">Keka HRMS Administration</span>
+          </div>
+        </div>
+        <div class="glass-tile">
+          <div class="card-title-row"><span>📊</span><h3>Data, Reporting &amp; Productivity</h3></div>
+          <div class="skill-pills">
+            <span class="skill-pill">Advanced MS Excel (Pivot Tables, VLOOKUP)</span>
+            <span class="skill-pill">Google Drive &amp; Cloud Trackers</span>
+            <span class="skill-pill">MS PowerPoint Data Visualization</span>
+            <span class="skill-pill">Administrative Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EDUCATION & CERTIFICATIONS -->
+    <section id="education" class="section-block">
+      <div class="sec-kicker">04 / EDUCATION &amp; CERTIFICATIONS</div>
+      <h2 class="sec-heading">Academic &amp; Certified Credentials</h2>
+      <div class="dual-grid">
+        <div class="glass-tile">
+          <div class="card-title-row"><span>🎓</span><h3>Education</h3></div>
+          <div class="edu-list">
+            <div class="edu-item"><div class="edu-degree">MBA (Finance &amp; Human Resource Management)</div><div class="edu-inst">RSR Rungta College of Engineering &amp; Technology, CSVTU</div><span class="edu-year">2024 – 2026</span></div>
+            <div class="edu-item"><div class="edu-degree">Bachelor of Commerce (B.Com)</div><div class="edu-inst">Govt. NCJ College, Durg University</div><span class="edu-year">2021 – 2023</span></div>
+            <div class="edu-item"><div class="edu-degree">Diploma in Computer Applications (DCA)</div><div class="edu-inst">CV Raman University</div><span class="edu-year">2022</span></div>
+          </div>
+        </div>
+        <div class="glass-tile">
+          <div class="card-title-row"><span>🏅</span><h3>Certifications</h3></div>
+          <div class="edu-list">
+            <div class="edu-item"><div class="edu-degree">Keka Core HR Certification</div><div class="edu-inst">Keka HR — Employee lifecycle management, directory, HR operations, expense &amp; travel, asset management, helpdesk, and HRMS administration.</div><span class="edu-year">Verified HR System</span></div>
+            <div class="edu-item"><div class="edu-degree">Advanced MS Excel</div><div class="edu-inst">Learnit Training — Pivot tables, VLOOKUP, and structured reporting.</div><span class="edu-year">Data &amp; Reporting</span></div>
+            <div class="edu-item"><div class="edu-degree">PowerPoint Certification</div><div class="edu-inst">GCF Global — Executive presentation design and data visualization.</div><span class="edu-year">Visual Communication</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FEATURED RESEARCH & HR SYSTEMS -->
+    <section id="research" class="section-block">
+      <div class="sec-kicker">05 / RESEARCH &amp; HR SYSTEMS</div>
+      <h2 class="sec-heading">Featured Research &amp; HR Automation</h2>
+      <div class="dual-grid">
+        <article class="glass-tile">
+          <div class="research-sub">International Conference Paper</div>
+          <h3 class="research-title">Impact of Social Media on Gen Z: Evaluation of Population in Durg &amp; Bhilai</h3>
+          <ul class="role-bullets">
+            <li>Presented at the International Conference on <strong>Next Gen Technological Integration For Sustainable Growth</strong>, RSR Rungta College of Engineering &amp; Technology.</li>
+            <li>Supported by structured demographic survey evaluation, analytical frameworks, and data visualization slide decks.</li>
+          </ul>
+        </article>
+        <article class="glass-tile">
+          <div class="research-sub">Automated HR Candidate Pipeline</div>
+          <h3 class="research-title">End-to-End HR Candidate Tracking &amp; Follow-Up System</h3>
+          <ul class="role-bullets">
+            <li>Built a structured Google Sheets HR tracking workspace to manage daily interview schedules, deadline filtering, and onboarding statuses.</li>
+            <li>Streamlined candidate follow-up workflows and payment/joining logs with zero manual tracking gaps.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 7: BEYOND THE DESK & CONTACT -->
+    <section id="contact" class="section-block">
+      <div class="sec-kicker">06 / BEYOND THE DESK &amp; CONTACT</div>
+      <h2 class="sec-heading">Interests &amp; Contact</h2>
+      <div class="contact-grid">
+        <div class="glass-tile">
+          <div class="card-title-row"><span>🎸</span><h3>Beyond the Desk</h3></div>
+          <div class="interest-pills">
+            <div class="interest-pill">🎸 Playing &amp; Learning Guitar</div>
+            <div class="interest-pill">🎤 Singing</div>
+            <div class="interest-pill">🎮 Gaming</div>
+            <div class="interest-pill">🚀 Exploring Emerging Technologies</div>
+          </div>
+        </div>
+        <div class="glass-tile">
+          <div class="card-title-row"><span>💬</span><h3>Let's Connect</h3></div>
+          <div class="contact-cards-grid">
+            <button type="button" class="contact-item-card" data-copy="kuldeepsahu590.work@gmail.com">
+              <span class="contact-item-left">
+                <span>✉️</span>
+                <span>
+                  <span class="c-label" style="display:block;">Email</span>
+                  <span class="c-val" style="display:block;">kuldeepsahu590.work@gmail.com</span>
+                </span>
+              </span>
+              <span class="copy-badge">Copy</span>
+            </button>
+
+            <button type="button" class="contact-item-card" data-copy="+917587728323">
+              <span class="contact-item-left">
+                <span>📞</span>
+                <span>
+                  <span class="c-label" style="display:block;">Phone</span>
+                  <span class="c-val" style="display:block;">+91 7587728323</span>
+                </span>
+              </span>
+              <span class="copy-badge">Copy</span>
+            </button>
+
+            <div class="contact-item-card full-span">
+              <span>📍</span>
+              <div>
+                <div class="c-label">Location</div>
+                <div class="c-val">Vijay Nagar, Indore, Madhya Pradesh</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-row" aria-label="Social Media Links">
+            <a href="https://www.linkedin.com/in/kuldeep-sahu-mba-hr" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></a>
+            <a href="https://wa.me/917587728323" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg></a>
+            <a href="https://www.instagram.com/kuldeep.sahu023?bqrl=MXV1aGY3M3c1ajUxcg==" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg></a>
+            <a href="https://x.com/KuldeepSahrdbi" target="_blank" rel="noopener noreferrer" class="social-btn" title="X (Twitter)" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+          <div class="contact-cta-row">
+            <button type="button" class="btn-pill btn-primary open-hire-modal">Hire Me</button>
+            <a href="file:///D:/career/Kuldeep%20Portfolio/resume.pdf" download class="btn-pill btn-outline">Download Resume ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Kuldeep Sahu · HR &amp; Finance Professional · Indore, Madhya Pradesh</footer>
+
+  <!-- PROFILE PHOTO POPUP MODAL -->
+  <div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="modal-card photo-modal-card">
+      <div class="modal-header">
+        <h3 id="photoModalTitle">Kuldeep Sahu</h3>
+        <button type="button" class="modal-close" id="closePhotoModal" aria-label="Close">&times;</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.88rem;">HR &amp; Finance Professional · Vijay Nagar, Indore</p>
+      <div class="photo-popup-frame">
+        <img src="photo.png" alt="Kuldeep Sahu Full Portrait" class="photo-popup-img" onerror="this.style.display='none';" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-pill btn-primary open-hire-modal">Hire Me</button>
+        <a href="file:///D:/career/Kuldeep%20Portfolio/resume.pdf" download class="btn-pill btn-outline">Download Resume ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIRE ME MODAL -->
+  <div class="modal-backdrop" id="hireModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Connect with Kuldeep Sahu</h3>
+        <button type="button" class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.94rem;">Available for HR Executive, Talent Acquisition, and Finance &amp; HR opportunities in Indore or Pan-India. Choose your preferred way to reach out:</p>
+      <div class="modal-actions">
+        <a href="mailto:kuldeepsahu590.work@gmail.com?subject=Hiring%20Inquiry%20-%20Kuldeep%20Sahu" class="btn-pill btn-primary">Send Email Directly</a>
+        <a href="https://wa.me/917587728323?text=Hi%20Kuldeep%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="btn-pill btn-outline">Message on WhatsApp</a>
+        <a href="https://www.linkedin.com/in/kuldeep-sahu-mba-hr" target="_blank" rel="noopener noreferrer" class="btn-pill btn-outline">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const hour = new Date().getHours();
+      const greetEl = document.getElementById('dynamicGreeting');
+      const kickerEl = document.getElementById('profileKicker');
+      const subEl = document.getElementById('dynamicSub');
+
+      if (hour >= 5 && hour < 12) {
+        greetEl.textContent = "Good Morning";
+        kickerEl.textContent = "Good Morning, I'm";
+        subEl.textContent = "Fresh start to the day. Scroll down to meet me and explore my HR & Finance work.";
+      } else if (hour >= 12 && hour < 17) {
+        greetEl.textContent = "Good Afternoon";
+        kickerEl.textContent = "Good Afternoon, I'm";
+        subEl.textContent = "Hope your day is going well. Scroll down to meet me and explore my HR & Finance work.";
+      } else if (hour >= 17 && hour < 21) {
+        greetEl.textContent = "Good Evening";
+        kickerEl.textContent = "Good Evening, I'm";
+        subEl.textContent = "Thanks for stopping by this evening. Scroll down to meet me and explore my work.";
+      } else {
+        greetEl.textContent = "Hello Night Owl";
+        kickerEl.textContent = "Hello Night Owl, I'm";
+        subEl.textContent = "Working late or exploring talent? Scroll down to meet me and take a look around.";
+      }
+
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+      const mobileThemeLabel = document.getElementById('mobileThemeLabel');
+      const mobileProfileBtn = document.getElementById('mobileProfileBtn');
+      const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+      const sketchLightImg = document.getElementById('sketchLightImg');
+      const sketchDarkImg = document.getElementById('sketchDarkImg');
+      const ribbonHireBtn = document.getElementById('ribbonHireBtn');
+      const ribbonPhotoSlot = document.getElementById('ribbonPhotoSlot');
+
+      function toggleThemeMode() {
+        const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        htmlEl.setAttribute('data-theme', next);
+        const labelText = next === 'light' ? 'Light' : 'Dark';
+        if (themeLabel) themeLabel.textContent = labelText;
+        if (mobileThemeLabel) mobileThemeLabel.textContent = labelText;
+        syncScrollState();
+      }
+
+      if (themeToggle) themeToggle.addEventListener('click', toggleThemeMode);
+      if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleThemeMode);
+
+      if (mobileProfileBtn && mobileMenuDrawer) {
+        mobileProfileBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          mobileMenuDrawer.classList.toggle('open');
+        });
+        document.addEventListener('click', (e) => {
+          if (!mobileMenuDrawer.contains(e.target) && e.target !== mobileProfileBtn) {
+            mobileMenuDrawer.classList.remove('open');
+          }
+        });
+        mobileMenuDrawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenuDrawer.classList.remove('open');
+          });
+        });
+      }
+
+      document.querySelectorAll('.contact-item-card[data-copy]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const val = card.getAttribute('data-copy');
+          const badge = card.querySelector('.copy-badge');
+          if (navigator.clipboard && val) {
+            navigator.clipboard.writeText(val).catch(() => {});
+          }
+          if (badge) {
+            badge.textContent = 'Copied!';
+            setTimeout(() => { badge.textContent = 'Copy'; }, 1600);
+          }
+        });
+      });
+
+      const dotCursor = document.getElementById('dotCursor');
+      window.addEventListener('mousemove', (e) => {
+        if (dotCursor) {
+          dotCursor.style.setProperty('--mx', `${e.clientX}px`);
+          dotCursor.style.setProperty('--my', `${e.clientY}px`);
+        }
+      }, { passive: true });
+
+      function initWaterSurface(tile) {
+        const canvas = document.createElement('canvas');
+        canvas.className = 'tile-water-canvas';
+        tile.insertBefore(canvas, tile.firstChild);
+
+        const ctx = canvas.getContext('2d');
+        const res = 5;
+        const damping = 0.968;
+        let cols = 0, rows = 0;
+        let curr = null, prev = null;
+        let isActive = false;
+        let imgData = null;
+
+        function resizeGrid() {
+          const w = Math.max(40, Math.floor(tile.clientWidth / res));
+          const h = Math.max(40, Math.floor(tile.clientHeight / res));
+          if (w === cols && h === rows && curr) return;
+          cols = w;
+          rows = h;
+          canvas.width = cols;
+          canvas.height = rows;
+          curr = new Float32Array(cols * rows);
+          prev = new Float32Array(cols * rows);
+          imgData = ctx.createImageData(cols, rows);
+        }
+
+        resizeGrid();
+        window.addEventListener('resize', resizeGrid);
+
+        function disturb(clientX, clientY, radius, strength) {
+          resizeGrid();
+          const rect = tile.getBoundingClientRect();
+          const gx = Math.floor((clientX - rect.left) / res);
+          const gy = Math.floor((clientY - rect.top) / res);
+
+          for (let y = gy - radius; y <= gy + radius; y++) {
+            for (let x = gx - radius; x <= gx + radius; x++) {
+              if (x > 1 && x < cols - 2 && y > 1 && y < rows - 2) {
+                const dist = Math.hypot(x - gx, y - gy);
+                if (dist <= radius) {
+                  const falloff = Math.cos((dist / radius) * (Math.PI / 2));
+                  prev[y * cols + x] += strength * falloff;
+                }
+              }
+            }
+          }
+          if (!isActive) {
+            isActive = true;
+            requestAnimationFrame(stepWaves);
+          }
+        }
+
+        function stepWaves() {
+          const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+          const rCol = isDark ? 56 : 44;
+          const gCol = isDark ? 189 : 110;
+          const bCol = isDark ? 248 : 127;
+
+          const data = imgData.data;
+          let maxEnergy = 0;
+
+          for (let y = 1; y < rows - 1; y++) {
+            const rowOffset = y * cols;
+            for (let x = 1; x < cols - 1; x++) {
+              const i = rowOffset + x;
+              let val = ((prev[i - 1] + prev[i + 1] + prev[i - cols] + prev[i + cols]) * 0.5) - curr[i];
+              val *= damping;
+              curr[i] = val;
+
+              const absVal = Math.abs(val);
+              if (absVal > maxEnergy) maxEnergy = absVal;
+
+              const dx = curr[i - 1] - curr[i + 1];
+              const dy = curr[i - cols] - curr[i + cols];
+              const slope = dx * 0.7 + dy * 0.7;
+
+              const pIdx = i * 4;
+              if (absVal > 0.15) {
+                const alpha = Math.min(92, Math.abs(slope) * 1.55 + absVal * 0.4);
+                if (slope >= 0) {
+                  data[pIdx] = Math.min(255, rCol + 60);
+                  data[pIdx + 1] = Math.min(255, gCol + 50);
+                  data[pIdx + 2] = Math.min(255, bCol + 40);
+                } else {
+                  data[pIdx] = rCol;
+                  data[pIdx + 1] = gCol;
+                  data[pIdx + 2] = bCol;
+                }
+                data[pIdx + 3] = alpha;
+              } else {
+                data[pIdx + 3] = 0;
+              }
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+
+          const temp = prev;
+          prev = curr;
+          curr = temp;
+
+          if (maxEnergy > 0.12) {
+            requestAnimationFrame(stepWaves);
+          } else {
+            ctx.clearRect(0, 0, cols, rows);
+            isActive = false;
+          }
+        }
+
+        let lastMoveTime = 0;
+        tile.addEventListener('mouseenter', (e) => {
+          disturb(e.clientX, e.clientY, 5, 115);
+        });
+
+        tile.addEventListener('mousemove', (e) => {
+          const now = performance.now();
+          if (now - lastMoveTime > 16) {
+            disturb(e.clientX, e.clientY, 3, 68);
+            lastMoveTime = now;
+          }
+        }, { passive: true });
+
+        tile.addEventListener('touchstart', (e) => {
+          if (window.innerWidth > 920 || !e.touches || !e.touches[0]) return;
+          disturb(e.touches[0].clientX, e.touches[0].clientY, 6, 155);
+        }, { passive: true });
+
+        tile.addEventListener('touchmove', (e) => {
+          if (window.innerWidth > 920 || !e.touches || !e.touches[0]) return;
+          const now = performance.now();
+          if (now - lastMoveTime > 16) {
+            disturb(e.touches[0].clientX, e.touches[0].clientY, 5, 110);
+            lastMoveTime = now;
+          }
+        }, { passive: true });
+      }
+
+      document.querySelectorAll('.glass-tile').forEach(initWaterSurface);
+
+      const heroWrapper = document.getElementById('hero');
+      const welcomeStage = document.getElementById('heroWelcomeStage');
+      const profileStage = document.getElementById('heroProfileStage');
+      const heroCopy = document.getElementById('heroCopy');
+      const nameCursive = document.getElementById('nameCursive');
+      const nameNormal = document.getElementById('nameNormal');
+      const portraitBox = document.getElementById('portraitBox');
+      const scrollCue = document.getElementById('scrollCue');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sectionIds = ['about', 'experience', 'skills', 'education', 'research', 'contact'];
+
+      function syncMobileReveals() {
+        const isMobile = window.innerWidth <= 920;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        document.querySelectorAll('.section-block').forEach((sec) => {
+          if (!isMobile) {
+            sec.classList.remove('mobile-revealed');
+            return;
+          }
+          const rect = sec.getBoundingClientRect();
+          if (rect.top < vh * 0.9) {
+            sec.classList.add('mobile-revealed');
+          }
+        });
+      }
+
+      function syncScrollState() {
+        const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const vw = window.innerWidth;
+        const isDesktop = vw > 920;
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+
+        const heroRect = heroWrapper.getBoundingClientRect();
+        const heroScrollable = Math.max(1, heroWrapper.offsetHeight - vh);
+        const p = Math.min(Math.max(-heroRect.top / heroScrollable, 0), 1);
+
+        const aboutRect = document.getElementById('about').getBoundingClientRect();
+        const pastHero = aboutRect.top <= 180;
+
+        if (isDesktop) {
+          const welcomeFade = Math.min(Math.max(p / 0.22, 0), 1);
+          welcomeStage.style.opacity = (1 - welcomeFade).toFixed(2);
+          welcomeStage.style.visibility = welcomeFade >= 0.95 ? 'hidden' : 'visible';
+          welcomeStage.style.transform = `translateY(${(-welcomeFade * 36).toFixed(1)}px)`;
+
+          const profileAppear = Math.min(Math.max((p - 0.16) / 0.34, 0), 1);
+          profileStage.style.opacity = profileAppear.toFixed(2);
+          if (profileAppear > 0.05) {
+            profileStage.classList.add('visible-stage');
+          } else {
+            profileStage.classList.remove('visible-stage');
+          }
+          if (profileAppear > 0.35) {
+            profileStage.classList.add('interactive');
+          } else {
+            profileStage.classList.remove('interactive');
+          }
+
+          const phaseB = Math.min(Math.max((p - 0.50) / 0.50, 0), 1);
+
+          nameCursive.style.opacity = phaseB > 0.65 ? '0' : (1 - phaseB * 1.5).toFixed(2);
+          nameNormal.style.opacity = phaseB < 0.35 ? '0' : ((phaseB - 0.35) / 0.65).toFixed(2);
+
+          const containerW = Math.min(vw, 1180) - 56;
+          const shiftX = phaseB * Math.max(0, (containerW - heroCopy.offsetWidth) / 2);
+          heroCopy.style.transform = `translateX(${shiftX.toFixed(1)}px)`;
+
+          if (phaseB > 0.55) {
+            heroCopy.classList.add('centered');
+            heroCopy.style.textAlign = 'center';
+          } else {
+            heroCopy.classList.remove('centered');
+            heroCopy.style.textAlign = 'left';
+          }
+
+          const dockProgress = pastHero ? 1 : phaseB;
+          const slideLeftProgress = pastHero ? 1 : Math.min(Math.max((dockProgress - 0.25) / 0.65, 0), 1);
+
+          const shiftLeftPx = -(slideLeftProgress * 12);
+          if (themeToggle) {
+            themeToggle.style.transform = `translateX(${shiftLeftPx.toFixed(1)}px)`;
+          }
+          if (ribbonHireBtn) {
+            ribbonHireBtn.style.transform = `translateX(${shiftLeftPx.toFixed(1)}px)`;
+          }
+
+          const slotRect = ribbonPhotoSlot ? ribbonPhotoSlot.getBoundingClientRect() : null;
+          const startW = Math.min(vw * 0.38, 420);
+          const startH = Math.min(vh * 0.72, 540);
+          const endSize = slotRect ? slotRect.width : 40;
+          const startTop = vh * 0.16;
+          const endTop = slotRect ? slotRect.top : 24;
+          const startRight = Math.max(vw * 0.04, (vw - 1180) / 2 + 24);
+          const endRight = slotRect ? Math.max(12, vw - slotRect.right) : 24;
+
+          const curW = startW + (endSize - startW) * dockProgress;
+          const curH = startH + (endSize - startH) * dockProgress;
+          const curTop = startTop + (endTop - startTop) * dockProgress;
+          const curRight = startRight + (endRight - startRight) * dockProgress;
+          const curRadius = dockProgress * 50;
+
+          portraitBox.style.width = `${curW.toFixed(1)}px`;
+          portraitBox.style.height = `${curH.toFixed(1)}px`;
+          portraitBox.style.top = `${curTop.toFixed(1)}px`;
+          portraitBox.style.right = `${curRight.toFixed(1)}px`;
+          portraitBox.style.borderRadius = `${curRadius.toFixed(1)}%`;
+
+          const landed = pastHero || dockProgress >= 0.96;
+          portraitBox.style.opacity = landed ? '0' : profileAppear.toFixed(2);
+
+          sketchLightImg.style.opacity = isDark ? '0' : '1';
+          sketchDarkImg.style.opacity = isDark ? '1' : '0';
+
+          if (ribbonPhotoSlot) {
+            ribbonPhotoSlot.style.opacity = '1';
+          }
+        } else {
+          const welcomeFade = Math.min(Math.max(p / 0.25, 0), 1);
+          welcomeStage.style.opacity = (1 - welcomeFade).toFixed(2);
+          welcomeStage.style.visibility = welcomeFade >= 0.95 ? 'hidden' : 'visible';
+          welcomeStage.style.transform = `translateY(${(-welcomeFade * 28).toFixed(1)}px)`;
+
+          const profileAppear = Math.min(Math.max((p - 0.18) / 0.36, 0), 1);
+          profileStage.style.opacity = profileAppear.toFixed(2);
+          if (profileAppear > 0.05) {
+            profileStage.classList.add('visible-stage');
+          } else {
+            profileStage.classList.remove('visible-stage');
+          }
+          if (profileAppear > 0.35) {
+            profileStage.classList.add('interactive');
+          } else {
+            profileStage.classList.remove('interactive');
+          }
+
+          /* Mobile sketch placed lower so its bottom blends into the greeting, moving up and fading out on scroll */
+          const loweredTop = 128;
+          const sketchVanish = pastHero ? 1 : Math.min(Math.max(p / 0.45, 0), 1);
+          const startW = Math.min(vw * 0.62, 224);
+          const startH = Math.min(vh * 0.32, 248);
+          const startRight = Math.max(0, (vw - startW) / 2);
+
+          portraitBox.style.width = `${startW.toFixed(1)}px`;
+          portraitBox.style.height = `${startH.toFixed(1)}px`;
+          portraitBox.style.top = `${(loweredTop - sketchVanish * 56).toFixed(1)}px`;
+          portraitBox.style.right = `${startRight.toFixed(1)}px`;
+          portraitBox.style.borderRadius = '24px';
+          portraitBox.style.opacity = ((1 - sketchVanish) * 0.72).toFixed(2);
+
+          sketchLightImg.style.opacity = isDark ? '0' : '1';
+          sketchDarkImg.style.opacity = isDark ? '1' : '0';
+
+          syncMobileReveals();
+        }
+
+        scrollCue.style.opacity = p > 0.1 ? '0' : '0.85';
+
+        if (pastHero) {
+          document.body.classList.add('past-hero');
+        } else {
+          document.body.classList.remove('past-hero');
+        }
+
+        const contactRect = document.getElementById('contact').getBoundingClientRect();
+        if (contactRect.top <= vh * 0.68) {
+          document.body.classList.add('in-contact');
+        } else {
+          document.body.classList.remove('in-contact');
+        }
+
+        const focusLine = vh * 0.38;
+        let activeId = '';
+
+        for (let i = 0; i < sectionIds.length; i++) {
+          const id = sectionIds[i];
+          const secEl = document.getElementById(id);
+          if (!secEl) continue;
+          const rect = secEl.getBoundingClientRect();
+          if (rect.top <= focusLine && rect.bottom > focusLine) {
+            activeId = id;
+            break;
+          }
+        }
+
+        if (vh + scrollY >= document.documentElement.scrollHeight - 40) {
+          activeId = 'contact';
+        }
+
+        navLinks.forEach((link) => {
+          if (link.getAttribute('data-sec') === activeId) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', syncScrollState, { passive: true });
+      window.addEventListener('resize', syncScrollState);
+      syncScrollState();
+
+      /* Photo Popup Modal Controls */
+      const photoModal = document.getElementById('photoModal');
+      const closePhotoModal = document.getElementById('closePhotoModal');
+      const hireModal = document.getElementById('hireModal');
+      const closeModal = document.getElementById('closeModal');
+
+      document.querySelectorAll('.open-photo-modal').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (mobileMenuDrawer) mobileMenuDrawer.classList.remove('open');
+          photoModal.classList.add('open');
+        });
+      });
+
+      closePhotoModal.addEventListener('click', () => photoModal.classList.remove('open'));
+      photoModal.addEventListener('click', (e) => {
+        if (e.target === photoModal) photoModal.classList.remove('open');
+      });
+
+      document.querySelectorAll('.open-hire-modal').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (mobileMenuDrawer) mobileMenuDrawer.classList.remove('open');
+          photoModal.classList.remove('open');
+          hireModal.classList.add('open');
+        });
+      });
+      closeModal.addEventListener('click', () => hireModal.classList.remove('open'));
+      hireModal.addEventListener('click', (e) => {
+        if (e.target === hireModal) hireModal.classList.remove('open');
+      });
+    })();
+  </script>
+</body>
+</html>
